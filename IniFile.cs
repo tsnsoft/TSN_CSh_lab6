@@ -32,7 +32,7 @@ namespace TSN_CSh_lab6
         public string ReadKey(string Key, string? Section = null)
         {
             var RetVal = new StringBuilder(255);
-            GetPrivateProfileString(Section ?? AppName, Key, "", RetVal, 255, AppNameWithPath);
+            GetPrivateProfileString(Section ?? AppName, Key, "", RetVal, 1024, AppNameWithPath);
             return RetVal.ToString();
         }
 
