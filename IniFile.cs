@@ -31,8 +31,9 @@ namespace TSN_CSh_lab6
         // Чтение ключа Key из секции Section ini-файла
         public string ReadKey(string Key, string? Section = null)
         {
-            var RetVal = new StringBuilder(255);
-            GetPrivateProfileString(Section ?? AppName, Key, "", RetVal, 1024, AppNameWithPath);
+            int Size = 1024;
+            var RetVal = new StringBuilder(Size);
+            GetPrivateProfileString(Section ?? AppName, Key, "", RetVal, Size, AppNameWithPath);
             return RetVal.ToString();
         }
 
